@@ -492,12 +492,16 @@ nav a {
 }
 
 /* ---------- setup ---------- */
-
 .setup-lists {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem 4.5rem;
+    gap: 2rem 4.5rem; 
     margin-bottom: 1.75rem;
+}
+
+.setup-photo {
+    flex: 1 1 20rem;
+    margin: 0.75rem 0 0;
 }
 
 .setup-lists dl {
@@ -506,6 +510,18 @@ nav a {
     grid-template-columns: 6.5rem 1fr;  /* labels, then values */
     align-content: start;
     margin: 0;
+}
+
+.setup-photo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.setup-photo figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
 }
 
 dt {
