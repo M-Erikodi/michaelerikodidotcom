@@ -7,6 +7,15 @@ const START_CHANCE = 0.24; // how likely each cell is to start alive
 
 type Grid = boolean[][]; // grid[row][column]
 
+// the squares a click brings to life, as [rows down, columns across] from the click
+const CLICK_PATTERN = [
+  [-1, 0],
+  [-1, 1],
+  [0, -1],
+  [0, 0],
+  [1, 0],
+];
+
 function randomGrid(rows: number, columns: number): Grid {
   return Array.from({ length: rows }, () =>
     Array.from({ length: columns }, () => Math.random() < START_CHANCE),
@@ -101,6 +110,25 @@ export function startLife(canvas: HTMLCanvasElement): void {
     }
     draw(); // still redraw, so the colour follows the theme
   }
+
+  function addLife(event: MouseEvent): void {
+    if (grid.length === 0) return;
+    const rows = grid.length;
+    const columns = grid[0].length;
+
+    // turn the click's position on screen into a row and column
+    const box = canvas.getBoundingClientRect();
+    const row = Math.floor((event.clientY - box.top) / CELL_SIZE);
+    const column = Math.floor((event.clientX - box.left) / CELL_SIZE);
+
+    for (const [r, c] of CLICK_PATTERN) {
+      grid[(row + r + rows) % rows][(column + c + columns) % columns] = true;
+    }
+    draw(); // show it straight away
+  }
+
+  // listen on the whole section, because the text sits in front of the canvas
+  canvas.parentElement?.addEventListener('click', addLife);
 
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([entry]) => {

@@ -1,5 +1,4 @@
-// Turns the list of projects into a menu: names on the left, one project on the right.
-// Without JavaScript this never runs, and every project just shows one after another.
+// without JavaScript this never runs, and every project just shows one after another.
 
 export function setUpProjectMenu(): void {
   const wrapper = document.querySelector<HTMLElement>('.projects');
