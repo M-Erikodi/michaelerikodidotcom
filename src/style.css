@@ -1,0 +1,32 @@
+:root {
+    --bg: #1b1a1d;       /* page */
+    --surface: #262429;  /* cards */
+    --border: #3d3841;   /* lines and card edges */
+    --text: #f0edf0;     /* headings */
+    --muted: #aca5ae;    /* body text */
+    --accent: #ff8fb5;   /* links */
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--muted);
+}
+
+h1,
+h2,
+h3 {
+    color: var(--text);
+}
+
+a {
+    color: var(--accent);
+}
+
+header,
+main,
+footer {
+    max-width: 42rem;
+    margin-inline: auto;
+    padding: 1.5rem;
+}
