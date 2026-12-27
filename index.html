@@ -99,43 +99,74 @@
 
         <article>
           <h3>Lassie</h3>
+          <p>Built with: Python, Django, PostgreSQL</p>
           <p>
-            Ordering web app for my grandparents' yogurt business in Kenya. It
-            replaced orders taken by phone and WhatsApp and written in a
-            notebook.
+            An ordering web app for my grandparents' dairy business in Kenya,
+            where orders come in by phone, SMS, WhatsApp and in person and get
+            tracked in a notebook.
           </p>
           <p>
-            Version 1 was a React + MongoDB menu site. Version 2 was rebuilt in
-            Django + PostgreSQL to take orders and show stock updates. It's
-            mobile-first because data is expensive in Kenya and most customers
-            order on their phones.
+            Customers can order online, and my grandparents get one screen
+            showing what's been paid, what's been delivered and what to pack
+            next. It started as a React and MongoDB prototype in 2024, and I'm
+            now rebuilding it in Django.
+          </p>
+          <p>
+            <strong>What I learned:</strong> to ask before building. I sent my
+            grandparents a questionnaire first and found out orders reach them
+            four different ways, so they need to be able to add phone orders
+            themselves or the app just becomes a second notebook.
           </p>
         </article>
 
         <article>
           <h3>AI prompt injection firewall</h3>
+          <p>Built with: Python, FastAPI, scikit-learn</p>
           <p>
-            A FastAPI service that sits in front of an LLM chatbot. It has two
-            layers: a list of known bad phrases (regex) and a machine-learning
-            classifier that matches prompts by meaning, with an adjustable
-            threshold. I tracked false positives and recall.
+            A service that checks messages before they reach an AI chatbot,
+            looking for attempts to hijack it. Fast pattern rules run first,
+            then a classifier I trained on top of a pretrained language model
+            catches reworded attacks.
           </p>
+          <p>
+            On held-out test prompts, the classifier caught about 93% of attacks
+            and wrongly flagged about 4% of harmless ones.
+          </p>
+          <p>
+            <strong>What I learned:</strong> that good test scores don't mean
+            something is secure. When I attacked it myself, spacing out the
+            letters of a word got past both layers, so I wrote it up as a known
+            gap.
+          </p>
+          <a href="https://github.com/M-Erikodi/Prompt-Injection-Firewall">GitHub</a>
         </article>
 
         <article>
           <h3>This portfolio</h3>
+          <p>Built with: TypeScript, Vite, HTML, CSS</p>
           <p>
             The site you're on. I'm building it with Vite and TypeScript to
-            learn TypeScript properly, with a focus on responsive,
-            mobile-first layouts and accessibility. It's deployed on Vercel
-            and updates automatically on every push.
+            learn TypeScript properly, with a focus on responsive, mobile-first
+            layouts and accessibility. It's deployed on Vercel and updates
+            automatically on every push.
           </p>
           <a href="https://github.com/M-Erikodi/michaelerikodidotcom">GitHub</a>
         </article>
 
         <article>
           <h3>Weather meter</h3>
-          <p>Built at 16.</p>
+          <p>Built with: Raspberry Pi, Sense HAT, Python</p>
+          <p>
+            A Raspberry Pi weather station I built at 16. It recorded
+            temperature and humidity every 10 minutes for several weeks and
+            summarised each day.
+          </p>
+          <p>
+            <strong>What I learned:</strong> not to trust a reading just because
+            a sensor gave it to me. The Pi's own heat was pushing the
+            temperature up, so I corrected for it and checked the result against
+            a real thermometer.
+          </p>
         </article>
       </section>
 
