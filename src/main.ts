@@ -1,4 +1,6 @@
 import './style.css';
+import { startLife } from './life';
+import { setUpProjectMenu } from './projectMenu';
 
 type Theme = 'light' | 'dark';
 
@@ -15,3 +17,8 @@ toggle?.addEventListener('click', () => {
   applyTheme(next);
   localStorage.setItem('theme', next);  // remember it for next time
 });
+
+setUpProjectMenu();
+
+const canvas = document.querySelector<HTMLCanvasElement>('#life');
+if (canvas) startLife(canvas);

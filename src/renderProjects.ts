@@ -1,7 +1,7 @@
 import type { Project } from './projects';
 
 export function renderProject(project: Project): string {
-  const tech = project.tech.join(', ');
+  const tech = project.tech.map((name) => `<li>${name}</li>`).join('');
 
   // one <p> per paragraph
   const description = project.description
@@ -10,25 +10,30 @@ export function renderProject(project: Project): string {
 
   // these might not be there, so use an empty string if they're missing
   const learned = project.learned
-    ? `<p><strong>What I learned:</strong> ${project.learned}</p>`
+    ? `<h4>What I learned</h4><p>${project.learned}</p>`
     : '';
 
   const liveLink = project.liveUrl
-    ? `<a href="${project.liveUrl}">Live site</a>`
+    ? `<a class="button" href="${project.liveUrl}">Live site</a>`
     : '';
 
   const githubLink = project.githubUrl
-    ? `<a href="${project.githubUrl}">GitHub</a>`
+    ? `<a class="button" href="${project.githubUrl}">View on GitHub</a>`
     : '';
 
+  const links =
+    liveLink || githubLink
+      ? `<div class="buttons">${liveLink}${githubLink}</div>`
+      : '';
+
+  // data-name is what projectMenu.ts shows in the menu
   return `
-    <article>
+    <article class="project" id="project-${project.id}" data-name="${project.menuName ?? project.title}">
       <h3>${project.title}</h3>
-      <p>Built with: ${tech}</p>
+      <ul class="chips">${tech}</ul>
       ${description}
       ${learned}
-      ${liveLink}
-      ${githubLink}
+      ${links}
     </article>
   `;
 }
