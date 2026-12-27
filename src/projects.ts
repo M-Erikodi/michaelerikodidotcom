@@ -37,7 +37,7 @@ export const projects: Project[] = [
   },
   {
     id: 'portfolio',
-    title: 'This portfolio',
+    title: 'michaelerikodi.com',
     tech: ['TypeScript', 'Vite', 'HTML', 'CSS'],
     description: [
       "The site you're on. I'm building it with Vite and TypeScript to learn TypeScript properly, with a focus on responsive, mobile-first layouts and accessibility. It's deployed on Vercel and updates automatically on every push.",

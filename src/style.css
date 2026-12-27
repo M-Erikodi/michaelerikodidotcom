@@ -349,6 +349,41 @@ nav a {
 
 /* ---------- projects ---------- */
 
+/* the title on the left, "More projects" on the right */
+.section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.more-link {
+    padding-block: 0.5rem;  /* easier to tap */
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.more-link:hover .arrow {
+    transform: translateX(4px);  /* nudge the arrow along */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arrow {
+        transition: none;
+    }
+}
+
 .project {
     font-size: 1.125rem;
 }
