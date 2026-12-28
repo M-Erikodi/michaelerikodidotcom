@@ -31,6 +31,7 @@ export function setUpProjectMenu(): void {
   });
 
   function select(selected: number): void {
+    menu.style.setProperty('--selected', String(selected));
     buttons.forEach((button, index) => {
       const isSelected = index === selected;
       button.setAttribute('aria-selected', String(isSelected));

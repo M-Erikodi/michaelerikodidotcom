@@ -411,10 +411,23 @@ nav a {
 }
 
 .project-menu {
+    position: relative;
     display: flex;
     flex: 0 0 12rem;
     flex-direction: column;
     align-self: flex-start;
+}
+
+.project-menu::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2px;
+    height: 3rem;  /* same height as each name */
+    background-color: var(--accent);
+    transform: translateY(calc(var(--selected) * 3rem));
+    transition: transform 0.25s ease;
 }
 
 .project-menu button {
@@ -427,6 +440,7 @@ nav a {
     font: inherit;
     text-align: left;
     cursor: pointer;
+    transition: color 0.25s ease, background-color 0.25s ease;
 }
 
 .project-menu button:hover {
@@ -434,7 +448,6 @@ nav a {
 }
 
 .project-menu button[aria-selected="true"] {
-    border-right-color: var(--accent);
     background-color: var(--surface);
     color: var(--accent);
     font-weight: 600;
@@ -470,25 +483,6 @@ nav a {
     .has-menu .project.selected {
         visibility: visible;
     }
-}
-
-/* ---------- problem solving ---------- */
-
-.problem-solving {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1.25rem 3rem;
-}
-
-.problem-solving h2 {
-    margin-bottom: 0.75rem;
-}
-
-.problem-solving p {
-    margin: 0;
-    font-size: 1.1875rem;
 }
 
 /* ---------- setup ---------- */
@@ -633,6 +627,7 @@ html {
 
     :root,
     .sun,
+    .project-menu::after,
     .rays,
     .shadow {
         transition: none;
