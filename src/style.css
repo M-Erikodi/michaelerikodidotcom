@@ -490,7 +490,7 @@ nav a {
     display: flex;
     flex-wrap: wrap;
     gap: 2rem 4.5rem; 
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.75rem
 }
 
 .setup-photo {
