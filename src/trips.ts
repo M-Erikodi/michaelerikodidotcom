@@ -11,7 +11,7 @@ export const trips: Trip[] = [
   {
     place: 'Dubai',
     date: 'April 2024',
-    description: '"Over there... will we finally... be free? (lol)"',
+    description: '"Over there... will we finally... be free?" (lol)',
     image: '/images/travel/dubai.webp',
     imageAlt: 'Person in a headscarf pointing out across desert dunes',
   },
