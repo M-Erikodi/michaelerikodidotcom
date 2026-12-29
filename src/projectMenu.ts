@@ -5,7 +5,10 @@ export function setUpProjectMenu(): void {
   const projects = Array.from(
     document.querySelectorAll<HTMLElement>('.project'),
   );
-  if (!wrapper || projects.length === 0) return;
+  const panels = document.querySelector<HTMLElement>('.project-panels');
+  if (!wrapper || !panels || projects.length === 0) return;
+
+  let current = 0;
 
   const menu = document.createElement('div');
   menu.className = 'project-menu';
@@ -30,7 +33,13 @@ export function setUpProjectMenu(): void {
     return button;
   });
 
+  // make the space only as tall as the open project, so Setup sits just below it
+  function fitHeight(): void {
+    if (panels) panels.style.height = `${projects[current].offsetHeight}px`;
+  }
+
   function select(selected: number): void {
+    current = selected;
     menu.style.setProperty('--selected', String(selected));
     buttons.forEach((button, index) => {
       const isSelected = index === selected;
@@ -38,17 +47,18 @@ export function setUpProjectMenu(): void {
       button.tabIndex = isSelected ? 0 : -1; // Tab only stops on the selected name
       projects[index].classList.toggle('selected', isSelected);
     });
+    fitHeight();
   }
 
   // the arrow keys move between names
   menu.addEventListener('keydown', (event) => {
-    const current = buttons.findIndex(
+    const focused = buttons.findIndex(
       (button) => button === document.activeElement,
     );
     let next: number;
 
-    if (event.key === 'ArrowDown') next = current + 1;
-    else if (event.key === 'ArrowUp') next = current - 1;
+    if (event.key === 'ArrowDown') next = focused + 1;
+    else if (event.key === 'ArrowUp') next = focused - 1;
     else return;
 
     event.preventDefault(); // stop the page scrolling
@@ -60,4 +70,8 @@ export function setUpProjectMenu(): void {
   select(0);
   wrapper.prepend(menu);
   wrapper.classList.add('has-menu');
+
+  // measure again if a project changes size, like when its photo loads or the window is resized
+  const observer = new ResizeObserver(fitHeight);
+  projects.forEach((project) => observer.observe(project));
 }

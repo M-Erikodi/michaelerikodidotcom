@@ -463,35 +463,25 @@ nav a {
 }
 
 .has-menu .project-panels {
+    display: grid;
     flex: 1 1 30rem;
+    align-items: start;  /* let each project keep its own height */
     min-width: 0;
+    overflow: clip;  /* hide the bottom of a long project while the space is still growing */
+    overflow-clip-margin: 8px;
+    transition: height 0.35s ease;  /* projectMenu.ts sets the height */
 }
 
+/* every project sits in the same spot, and only the open one shows */
 .has-menu .project {
-    display: none;
+    grid-area: 1 / 1;
+    min-width: 0;
     margin-top: 0;
+    visibility: hidden;
 }
 
 .has-menu .project.selected {
-    display: block;
-}
-
-/* on bigger screens, stack the projects in one spot so the page doesn't
-   jump up and down when you switch between long and short ones */
-@media (min-width: 54rem) {
-    .has-menu .project-panels {
-        display: grid;
-    }
-
-    .has-menu .project {
-        display: block;
-        grid-area: 1 / 1;
-        visibility: hidden;
-    }
-
-    .has-menu .project.selected {
-        visibility: visible;
-    }
+    visibility: visible;
 }
 
 /* ---------- setup ---------- */
@@ -750,6 +740,7 @@ html {
     :root,
     .sun,
     .project-menu::after,
+    .has-menu .project-panels,
     .stacked .trip-photo,
     .stacked .trip-photo img,
     .stacked .selected .trip-text,
