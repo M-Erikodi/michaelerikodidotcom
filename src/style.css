@@ -403,6 +403,15 @@ nav a {
     margin-bottom: 1.375rem;
 }
 
+.project img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-block: 1.5rem;  /* space above and below */
+    border: 1px solid var(--border);
+    border-radius: 12px;  /* the rounded corners */
+}
+
 /* projectMenu.ts adds .has-menu, and .selected to the chosen project */
 .has-menu {
     display: flex;
