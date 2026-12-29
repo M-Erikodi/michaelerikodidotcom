@@ -67,7 +67,7 @@ body {
     margin: 0;
     background-color: var(--bg);
     color: var(--muted);
-    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-family: 'Varela Round', system-ui, sans-serif;
     font-size: 1.0625rem;
     line-height: 1.6;
 }
@@ -83,13 +83,13 @@ h3 {
 
 h1 {
     font-size: clamp(3rem, 9vw, 5.75rem);  /* smallest, preferred, largest */
-    letter-spacing: -0.04em;
+    letter-spacing: -0.02em;
 }
 
 h2 {
     margin-bottom: 1.5rem;
     font-size: 2.5rem;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
 }
 
 h3 {
@@ -312,6 +312,24 @@ nav a {
 
 .content > section {
     margin-top: 7rem;
+}
+
+/* section headings: lowercase, with a line running off to the right */
+.content h2 {
+    display: flex;
+    flex: 1 1 14rem;
+    align-items: baseline;
+    gap: 0.35em;
+    text-transform: lowercase;
+}
+
+.content h2::after {
+    content: "";
+    position: relative;
+    top: 0.1em;  /* just under the letters, like an underscore */
+    flex: 1;  /* fill the rest of the row */
+    height: 1px;
+    background-color: var(--border);
 }
 
 /* ---------- about ---------- */
