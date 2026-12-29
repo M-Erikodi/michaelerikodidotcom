@@ -737,6 +737,16 @@ footer {
 
 /* ---------- motion ---------- */
 
+/* fadeIn.ts adds .fade-in to each section, then .shown when you reach it */
+.fade-in {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.fade-in.shown {
+    opacity: 1;
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -747,6 +757,7 @@ html {
     }
 
     :root,
+    .fade-in,
     .sun,
     .project-menu::after,
     .has-menu .project-panels,
