@@ -151,6 +151,22 @@ section {
     color: var(--accent);
 }
 
+.button.with-icon {
+    display: inline-flex;  /* icon and words side by side */
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.with-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;  /* same colour as the words */
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 .button.filled {
     background-color: var(--accent);
     color: var(--on-accent);
@@ -291,6 +307,10 @@ nav a {
     margin-bottom: 1.5rem;
     line-height: 1;
     text-transform: lowercase;
+}
+
+.my-name {
+    color: var(--accent);
 }
 
 .lead {
