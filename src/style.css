@@ -228,6 +228,14 @@ nav a {
     display: block;
 }
 
+/* on a phone, spread the links out so all five fit on one line */
+@media (max-width: 30rem) {
+    nav ul {
+        justify-content: space-between;
+        gap: 0 0.5rem;
+    }
+}
+
 .header-links {
     display: flex;
     align-items: center;
@@ -588,6 +596,7 @@ dt + dd {
     margin-inline: -1.5rem;  /* reach the edges of the screen on a phone */
     padding-block: 1rem;
     overflow-x: clip;
+    isolation: isolate;  /* keeps the photos' z-index in here, so they stay behind the menu bar */
 }
 
 .stacked .trip {
