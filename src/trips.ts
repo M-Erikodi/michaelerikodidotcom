@@ -6,7 +6,7 @@ export interface Trip {
   imageAlt: string;
 }
 
-// the first trip is on top of the stack, the last is at the back
+// the first trip starts in the middle, the next two are on its right and the last two on its left
 export const trips: Trip[] = [
   {
     place: 'Dubai',
@@ -30,6 +30,13 @@ export const trips: Trip[] = [
     imageAlt: 'Red Public Market Center sign and clock above a busy street',
   },
   {
+    place: 'Frankfurt',
+    date: 'September 2019',
+    description: "Went to a motorshow with my Dad and saw the Sian! (wish I'd taken better pictures though)",
+    image: '/images/travel/frankfurt.webp',
+    imageAlt: 'Gold Lamborghini on a stand at a motor show, with a crowd behind it',
+  },
+  {
     place: 'Lake District',
     date: 'August 2026',
     description: 'This was the definition of biting off more than you can chew.',
@@ -42,12 +49,5 @@ export const trips: Trip[] = [
     description: 'Not travel. I just really like it!',
     image: '/images/travel/home-snow.webp',
     imageAlt: 'Tyre tracks curving down a snowy lane between snow-covered trees',
-  },
-  {
-    place: 'Frankfurt',
-    date: 'September 2019',
-    description: "Went to a motorshow with my Dad and saw the Sian! (wish I'd taken better pictures though)",
-    image: '/images/travel/frankfurt.webp',
-    imageAlt: 'Gold Lamborghini on a stand at a motor show, with a crowd behind it',
   },
 ];

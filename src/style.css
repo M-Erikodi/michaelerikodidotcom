@@ -545,6 +545,119 @@ dt + dd {
     margin-top: 0.75rem;  /* lines the first value up with its label */
 }
 
+/* ---------- travel ---------- */
+
+.trip {
+    display: flex;
+    flex-direction: column;  /* photo, then the words underneath */
+    align-items: center;
+}
+
+.trip-photo {
+    width: min(22rem, 68vw);  /* whichever is smaller, so it fits on a phone */
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background-color: var(--bg);
+    cursor: pointer;
+}
+
+.trip-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.trip-text {
+    max-width: 32rem;
+    margin-top: 1.5rem;
+    padding-inline: 1.5rem;
+    text-align: center;
+}
+
+.trip-date {
+    margin: 0;
+    font-size: 0.9375rem;
+}
+
+.trip h3 {
+    font-size: 1.875rem;
+}
+
+/* without JavaScript, every trip shows one after another */
+.trip + .trip {
+    margin-top: 4rem;
+}
+
+/* tripStack.ts adds .stacked, and gives each trip two numbers:
+   --offset is how far left (-) or right (+) of the middle it is
+   --distance is the same, but never negative */
+.stacked {
+    display: grid;
+    margin-inline: -1.5rem;  /* reach the edges of the screen on a phone */
+    padding-block: 1rem;
+    overflow-x: clip;
+}
+
+.stacked .trip {
+    grid-area: 1 / 1;  /* all in the same spot */
+    margin-top: 0;
+    z-index: calc(10 - var(--distance));  /* the middle one in front */
+    pointer-events: none;  /* so the empty space around a photo doesn't block the ones behind */
+}
+
+.stacked .trip-photo {
+    pointer-events: auto;
+    transform: translateX(calc(var(--offset) * 45%)) scale(calc(1 - var(--distance) * 0.15));
+    transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.stacked .trip-photo img {
+    opacity: calc(1 - var(--distance) * 0.3);  /* more faded the further back it is */
+    transition: opacity 0.45s ease;
+}
+
+.stacked .hidden .trip-photo {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.stacked .trip-text {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.stacked .selected .trip-text {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.4s ease 0.15s;
+}
+
+.trip-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.trip-arrows button {
+    width: 2.75rem;  /* bigger than the arrow, so it's easy to tap */
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 1.375rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.trip-arrows button:hover {
+    color: var(--accent);
+}
+
 /* ---------- contact ---------- */
 
 .contact {
@@ -637,6 +750,9 @@ html {
     :root,
     .sun,
     .project-menu::after,
+    .stacked .trip-photo,
+    .stacked .trip-photo img,
+    .stacked .selected .trip-text,
     .rays,
     .shadow {
         transition: none;

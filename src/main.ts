@@ -1,6 +1,7 @@
 import './style.css';
 import { startLife } from './life';
 import { setUpProjectMenu } from './projectMenu';
+import { setUpTripStack } from './tripStack';
 
 type Theme = 'light' | 'dark';
 
@@ -19,6 +20,7 @@ toggle?.addEventListener('click', () => {
 });
 
 setUpProjectMenu();
+setUpTripStack();
 
 const canvas = document.querySelector<HTMLCanvasElement>('#life');
 if (canvas) startLife(canvas);
